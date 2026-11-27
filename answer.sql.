@@ -1,0 +1,53 @@
+-- ============================================
+-- WEEK 8 ASSIGNMENT: MYSQL DATABASE BACKUP AND RESTORE
+-- ============================================
+
+-- QUESTION 1: CREATING A COMPLETE DATABASE BACKUP
+
+-- Command:
+-- mysqldump -u root -p sales > sales_backup.sql
+
+-- Explanation:
+-- -u root specifies the MySQL username.
+-- -p prompts for the MySQL password.
+-- sales is the database to back up.
+-- > sales_backup.sql saves the backup into a SQL file.
+
+-- This command creates a complete backup of the sales database,
+-- including its structure and data.
+
+-- Regular backups are important because they protect data
+-- against accidental deletion, hardware failure, and data loss.
+-- They also help restore the database after unexpected problems.
+
+
+-- QUESTION 2: BACKING UP ALL DATABASES
+
+-- Command:
+-- mysqldump -u root -p --all-databases > all_databases_backup.sql
+
+-- Explanation:
+-- -u root specifies the MySQL username.
+-- -p prompts for the MySQL password.
+-- --all-databases exports all databases on the server.
+-- > all_databases_backup.sql saves the backup in a SQL file.
+
+-- Backing up all databases is important before migration
+-- because it ensures that all databases, tables, and data
+-- can be transferred and restored on the new server.
+
+
+-- QUESTION 3: DATA-ONLY DATABASE BACKUP
+
+-- Command:
+-- mysqldump -u root -p --no-create-info sales > sales_data_backup.sql
+
+-- Explanation:
+-- -u root specifies the MySQL username.
+-- -p prompts for the MySQL password.
+-- --no-create-info exports data without table creation statements.
+-- sales specifies the database.
+-- > sales_data_backup.sql saves the data backup.
+
+-- A data-only backup is useful when the database structure
+-- already exists and we only need to restore the records.
